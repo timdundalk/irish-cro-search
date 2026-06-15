@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: irish-cro-search
+    runtime: static
+    # No build step — this is a single static index.html
+    buildCommand: "echo 'No build step required'"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    routes:
+      # Serve index.html for any path (single-page tool)
+      - type: rewrite
+        source: /*
+        destination: /index.html
